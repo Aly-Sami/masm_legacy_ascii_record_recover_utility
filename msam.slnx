@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="msam/msam.vcxproj" Id="79379c90-72d5-4681-8c9c-0dfa38157c26" />
+</Solution>
