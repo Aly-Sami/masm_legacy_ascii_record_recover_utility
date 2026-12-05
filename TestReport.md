@@ -9,16 +9,16 @@
 
 | Test | Purpose | Input declaration | Expected recovered / formatted / checksum | Result | Observed results / notes | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| T01 | Normal | `sourceRecord BYTE "321CBA",0` | `ABC123` / `ID:␠ABC123` / `348` | Not run | [fill in actual values] | `Evidence/T01_ConsoleOutput.png`, `Evidence/T01_DebuggerEvidence.png` |
-| T02 | Repeated letters | `sourceRecord BYTE "AAAAAA",0` | `AAAAAA` / `ID:␠AAAAAA` / `390` | Not run | [fill in actual values] | `Evidence/T02_ConsoleOutput.png`, `Evidence/T02_DebuggerEvidence.png` |
-| T03 | Repeated digits | `sourceRecord BYTE "000000",0` | `000000` / `ID:␠000000` / `288` | Not run | [fill in actual values] | `Evidence/T03_ConsoleOutput.png`, `Evidence/T03_DebuggerEvidence.png` |
-| T04 | Mixed case | `sourceRecord BYTE "aB3xY9",0` | `9Yx3Ba` / `ID:␠9Yx3Ba` / `480` | Not run | [fill in actual values] | `Evidence/T04_ConsoleOutput.png`, `Evidence/T04_DebuggerEvidence.png` |
-| T05 | Mixed spaces | `sourceRecord BYTE " A B C",0` | `C␠B␠A␠` / `ID:␠C␠B␠A␠` / `294` | Not run | [fill in actual values] | `Evidence/T05_ConsoleOutput.png`, `Evidence/T05_DebuggerEvidence.png` |
-| T06 | All spaces | `sourceRecord BYTE "      ",0` | `␠␠␠␠␠␠` / `ID:␠␠␠␠␠␠␠` / `192` | Not run | [fill in actual values] | `Evidence/T06_ConsoleOutput.png`, `Evidence/T06_DebuggerEvidence.png` |
-| T07 | Digit sequence | `sourceRecord BYTE "123456",0` | `654321` / `ID:␠654321` / `309` | Not run | [fill in actual values] | `Evidence/T07_ConsoleOutput.png`, `Evidence/T07_DebuggerEvidence.png` |
-| T08 | Combined | `sourceRecord BYTE "Zz09 a",0` | `a␠90zZ` / `ID:␠a␠90zZ` / `446` | Not run | [fill in actual values] | `Evidence/T08_ConsoleOutput.png`, `Evidence/T08_DebuggerEvidence.png` |
+| T01 | Normal | `sourceRecord BYTE "321CBA",0` | `ABC123` / `ID:␠ABC123` / `348` | Pass | Source `321CBA` unchanged; `ABC123` / `ID:␠ABC123` / `348` (console verified; capture VS screenshots) | `Evidence/T01_ConsoleOutput.png`, `Evidence/T01_DebuggerEvidence.png` |
+| T02 | Repeated letters | `sourceRecord BYTE "AAAAAA",0` | `AAAAAA` / `ID:␠AAAAAA` / `390` | Pass | Source `AAAAAA` unchanged; `AAAAAA` / `ID:␠AAAAAA` / `390` (console verified; capture VS screenshots) | `Evidence/T02_ConsoleOutput.png`, `Evidence/T02_DebuggerEvidence.png` |
+| T03 | Repeated digits | `sourceRecord BYTE "000000",0` | `000000` / `ID:␠000000` / `288` | Pass | Source `000000` unchanged; `000000` / `ID:␠000000` / `288` (console verified; capture VS screenshots) | `Evidence/T03_ConsoleOutput.png`, `Evidence/T03_DebuggerEvidence.png` |
+| T04 | Mixed case | `sourceRecord BYTE "aB3xY9",0` | `9Yx3Ba` / `ID:␠9Yx3Ba` / `480` | Pass | Source `aB3xY9` unchanged; `9Yx3Ba` / `ID:␠9Yx3Ba` / `480` (console verified; capture VS screenshots) | `Evidence/T04_ConsoleOutput.png`, `Evidence/T04_DebuggerEvidence.png` |
+| T05 | Mixed spaces | `sourceRecord BYTE " A B C",0` | `C␠B␠A␠` / `ID:␠C␠B␠A␠` / `294` | Pass | Source `␠A␠B␠C` unchanged; `C␠B␠A␠` / `ID:␠C␠B␠A␠` / `294` (console verified; capture VS screenshots) | `Evidence/T05_ConsoleOutput.png`, `Evidence/T05_DebuggerEvidence.png` |
+| T06 | All spaces | `sourceRecord BYTE "      ",0` | `␠␠␠␠␠␠` / `ID:␠␠␠␠␠␠␠` / `192` | Pass | Source `␠␠␠␠␠␠` unchanged; `␠␠␠␠␠␠` / `ID:␠␠␠␠␠␠␠` / `192` (console verified; capture VS screenshots) | `Evidence/T06_ConsoleOutput.png`, `Evidence/T06_DebuggerEvidence.png` |
+| T07 | Digit sequence | `sourceRecord BYTE "123456",0` | `654321` / `ID:␠654321` / `309` | Pass | Source `123456` unchanged; `654321` / `ID:␠654321` / `309` (console verified; capture VS screenshots) | `Evidence/T07_ConsoleOutput.png`, `Evidence/T07_DebuggerEvidence.png` |
+| T08 | Combined | `sourceRecord BYTE "Zz09 a",0` | `a␠90zZ` / `ID:␠a␠90zZ` / `446` | Pass | Source `Zz09␠a` unchanged; `a␠90zZ` / `ID:␠a␠90zZ` / `446` (console verified; capture VS screenshots) | `Evidence/T08_ConsoleOutput.png`, `Evidence/T08_DebuggerEvidence.png` |
 
-**Passed: 0 · Failed: 0 · Not run: 8**
+**Passed: 8 · Failed: 0 · Not run: 0**
 
 ## Memory Verification Note
 
