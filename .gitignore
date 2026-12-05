@@ -68,3 +68,10 @@ Testing/
 .cache/
 
 .vs/
+
+# Visual Studio / MASM build outputs
+Debug/
+Release/
+x64/
+*.user
+Evidence/*.tmp
