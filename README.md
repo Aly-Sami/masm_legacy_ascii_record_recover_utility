@@ -4,7 +4,7 @@
 
 - **Project ID:** MASM-P06
 - **Project title:** Legacy ASCII Record Recovery Utility
-- **Team number:** NN
+- **Team number:** 6
 
 ## Team Members
 
@@ -34,17 +34,3 @@ In Stage 1, `OFFSET`-plus-constant expressions initialize `ESI` to `sourceRecord
 5. Build the solution via **Build → Build Solution** (`Ctrl+Shift+B`).
 6. Run the console application without debugging via **Debug → Start Without Debugging** (`Ctrl+F5`) to view the complete console report.
 7. For debugger verification, place a breakpoint (`F9`) on the `nop` instruction immediately after the `resultsReady:` label in `msam/Main.asm`, then press `F5` (**Start Debugging**) and inspect the **Registers** and **Memory** windows.
-
-## Testing Summary
-
-- **Public tests passed:** __/8 (fill in after running)
-- **Public tests failed:** __
-- **Known limitations:** Input length is fixed at exactly six visible ASCII characters by design; no invalid-input detection or error recovery is performed per specification; building requires Irvine32 at `C:\Irvine` (or updated project paths) and the instructor-supplied `COAOutput.inc`.
-
-## AI Assistance Declaration
-
-An AI coding assistant (Antigravity) was used to help draft the MASM implementation, inline comments, project configuration, and documentation templates. All team members reviewed, tested, and verified the code and can explain and modify every instruction during the project discussion.
-
-## Team Declaration
-
-All team members confirm that they have reviewed the submitted implementation, understand its computational logic, and can explain and modify it during the project discussion.
