@@ -43,7 +43,7 @@ In Stage 1, `OFFSET`-plus-constant expressions initialize `ESI` to `sourceRecord
 
 ## AI Assistance Declaration
 
-An AI coding assistant (Antigravity) was used to help draft the MASM implementation, inline comments, project configuration, and documentation templates. All team members reviewed, tested, and verified the code and can explain and modify every instruction during the project discussion. `[Edit this statement as needed to reflect actual team usage.]`
+An AI coding assistant (Antigravity) was used to help draft the MASM implementation, inline comments, project configuration, and documentation templates. All team members reviewed, tested, and verified the code and can explain and modify every instruction during the project discussion.
 
 ## Team Declaration
 
