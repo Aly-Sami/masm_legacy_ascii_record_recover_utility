@@ -10,7 +10,7 @@ INCLUDE COAOutput.inc
 
 .data
 
-sourceRecord    BYTE "321CBA",0
+sourceRecord    BYTE "Zz09 a",0
 
 RECORD_LEN = 6                                      ; characters in a record
 PREFIX_LEN = 4                                      ; length of "ID: " prefix
@@ -81,6 +81,10 @@ resultsReady:
     call WriteDec
     call Crlf
 
+evidenceReady:
+    nop
+
     exit
+
 main ENDP
 END main
