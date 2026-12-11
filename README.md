@@ -56,38 +56,41 @@ In `.code`, `ESI` is initialized to the last character of `sourceRecord` (`OFFSE
 
 - **Public tests passed:** 8 / 8 (`T01`–`T08`)
 - **Public tests failed:** 0
+- **Known limitations:** Assumes a valid fixed-length 6-character null-terminated ASCII input (`RECORD_LEN = 6`) per specification; leading, trailing, and whitespace-only outputs (`T05`, `T06`) are verified via the Visual Studio Memory window; the simple additive ASCII checksum cannot detect character transposition.
+
 ---
 
 ## AI Assistance Declaration
 
+Google Gemini and AI QA auditing were used strictly for documentation structuring, Visual Studio debugging setup guidance, and pre-submission verification. All MASM x86 assembly implementation, test executions (`T01`–`T08`), and console/debugger screenshot captures were completed and verified locally by the team.
 
 ---
 
 ## Team Declaration
 
-All members of **Team 6** confirm that we have reviewed the submitted implementation, understand its computational logic, register usage, and memory layout, and can explain and modify the code during the project discussion.
+All members of **Team 17** confirm that we have reviewed the submitted implementation, understand its computational logic, register usage, and memory layout, and can explain and modify the code during the project discussion.
 
 ---
 
 ## Evidence Requirements (T01–T08)
 
-Evidence for all 8 public test cases is organized under `evidence/T01/` through `evidence/T08/`. Each test folder contains two Visual Studio debugger captures (`E1_DebuggerEvidence.png`, `E2_DebuggerEvidence.png`) and the console output capture (`E3_ConsoleOutput.png`):
+Evidence for all 8 public test cases is organized under `evidences/T01/` through `evidences/T08/`. Each test folder contains two Visual Studio debugger captures (`E1_DebuggerEvidence.png`, `E2_DebuggerEvidence.png`) and the console output capture (`E3_ConsoleOutput.png`):
 
 | Test ID | Console Output | Debugger Output |
 | --- | --- | --- |
-| `T01` | [E3_ConsoleOutput.png](evidence/T01/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T01/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T01/E2_DebuggerEvidence.png) |
-| `T02` | [E3_ConsoleOutput.png](evidence/T02/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T02/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T02/E2_DebuggerEvidence.png) |
-| `T03` | [E3_ConsoleOutput.png](evidence/T03/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T03/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T03/E2_DebuggerEvidence.png) |
-| `T04` | [E3_ConsoleOutput.png](evidence/T04/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T04/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T04/E2_DebuggerEvidence.png) |
-| `T05` | [E3_ConsoleOutput.png](evidence/T05/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T05/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T05/E2_DebuggerEvidence.png) |
-| `T06` | [E3_ConsoleOutput.png](evidence/T06/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T06/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T06/E2_DebuggerEvidence.png) |
-| `T07` | [E3_ConsoleOutput.png](evidence/T07/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T07/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T07/E2_DebuggerEvidence.png) |
-| `T08` | [E3_ConsoleOutput.png](evidence/T08/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T08/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T08/E2_DebuggerEvidence.png) |
+| `T01` | [E3_ConsoleOutput.png](evidences/T01/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidences/T01/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidences/T01/E2_DebuggerEvidence.png) |
+| `T02` | [E3_ConsoleOutput.png](evidences/T02/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidences/T02/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidences/T02/E2_DebuggerEvidence.png) |
+| `T03` | [E3_ConsoleOutput.png](evidences/T03/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidences/T03/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidences/T03/E2_DebuggerEvidence.png) |
+| `T04` | [E3_ConsoleOutput.png](evidences/T04/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidences/T04/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidences/T04/E2_DebuggerEvidence.png) |
+| `T05` | [E3_ConsoleOutput.png](evidences/T05/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidences/T05/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidences/T05/E2_DebuggerEvidence.png) |
+| `T06` | [E3_ConsoleOutput.png](evidences/T06/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidences/T06/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidences/T06/E2_DebuggerEvidence.png) |
+| `T07` | [E3_ConsoleOutput.png](evidences/T07/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidences/T07/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidences/T07/E2_DebuggerEvidence.png) |
+| `T08` | [E3_ConsoleOutput.png](evidences/T08/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidences/T08/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidences/T08/E2_DebuggerEvidence.png) |
 
 ---
 
 ## Video Demonstration
 
-A walkthrough video demonstrating the build, execution, and Visual Studio debugger verification of **MASM-P06** is stored in the `evidence/` folder:
+A walkthrough video demonstrating the build, execution, and Visual Studio debugger verification of **MASM-P06** is stored in the `evidences/` folder:
 
-- [MASM-P06_Team17.mp4](evidence/MASM-P06_Team17.mp4)
+- [MASM-P06_Team17.mp4](evidences/MASM-P06_Team17.mp4)

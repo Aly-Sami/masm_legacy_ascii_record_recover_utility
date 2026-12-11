@@ -1,7 +1,7 @@
 ;=====================================================================
 ; Project  : MASM-P06 - Legacy ASCII Record Recovery Utility
 ; Course   : Computer Organization and Architecture (COA) - Fall 2026
-; Team     : Team 6
+; Team     : Team 17
 ; Platform : 32-bit x86 (IA-32), Microsoft MASM, Visual Studio, Irvine32
 
 

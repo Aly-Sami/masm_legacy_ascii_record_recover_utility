@@ -1,93 +1,23 @@
-# MASM Mini-Project Submission
-
-## Project Information
+# Project Test Report
 
 - **Project ID:** MASM-P06
-- **Project title:** Legacy ASCII Record Recovery Utility
-- **Team number:** 17
+- **Project Title:** Legacy ASCII Record Recovery Utility
+- **Team Number:** 17
 
-## Team Members
-
-| Student name | Student ID | Main contribution |
+| Test | Result | Observed results / notes |
 | --- | --- | --- |
-| Abdelhalim Yasser Abdelhalim | 212400555 | Core x86 MASM implementation, memory layout design, and code review |
-| Ali Samy Abdo | 212401808 | Core MASM logic refinement, Visual Studio debugging setup, and T01–T08 evidence capture |
-| Nour ELdeen Shaban | 212400844 | Test case verification (T01–T08) and checksum/ASCII validation |
-| Yousef Mohamed Abdelsatar | 212401898 | Debugger register and memory inspection analysis |
-| Bola Hany Adly | 212400225 | Build configuration (`Debug / x86`), Irvine32 integration, and testing |
-| Yousef Hany Ibrahim | 212401419 | Documentation (`README.md`, `TestReport.md`) and final submission packaging |
+| T01 | Pass | Source: `"321CBA"` (unchanged); Recovered: `"ABC123"`; Formatted: `"ID: ABC123"`; Checksum: `348` (`015Ch`, `5C 01`). NUL terminators verified at `recoveredCode[6]` and `formattedRecord[10]`. Evidence: `evidences/T01/E3_ConsoleOutput.png`, `evidences/T01/E1_DebuggerEvidence.png`, `evidences/T01/E2_DebuggerEvidence.png`. |
+| T02 | Pass | Source: `"AAAAAA"` (unchanged); Recovered: `"AAAAAA"`; Formatted: `"ID: AAAAAA"`; Checksum: `390` (`0186h`, `86 01`). NUL terminators verified in Memory window. Evidence: `evidences/T02/E3_ConsoleOutput.png`, `evidences/T02/E1_DebuggerEvidence.png`, `evidences/T02/E2_DebuggerEvidence.png`. |
+| T03 | Pass | Source: `"000000"` (unchanged); Recovered: `"000000"`; Formatted: `"ID: 000000"`; Checksum: `288` (`0120h`, `20 01`). NUL terminators verified in Memory window. Evidence: `evidences/T03/E3_ConsoleOutput.png`, `evidences/T03/E1_DebuggerEvidence.png`, `evidences/T03/E2_DebuggerEvidence.png`. |
+| T04 | Pass | Source: `"aB3xY9"` (unchanged); Recovered: `"9Yx3Ba"`; Formatted: `"ID: 9Yx3Ba"`; Checksum: `480` (`01E0h`, `E0 01`). Exact uppercase/lowercase preserved; NUL terminators verified. Evidence: `evidences/T04/E3_ConsoleOutput.png`, `evidences/T04/E1_DebuggerEvidence.png`, `evidences/T04/E2_DebuggerEvidence.png`. |
+| T05 | Pass | Source: `" A B C"` (unchanged); Recovered: `"C B A "`; Formatted: `"ID: C B A "`; Checksum: `294` (`0126h`, `26 01`). Leading/embedded/trailing spaces (`20h`) and NUL bytes (`00h`) verified in Memory window. Evidence: `evidences/T05/E3_ConsoleOutput.png`, `evidences/T05/E1_DebuggerEvidence.png`, `evidences/T05/E2_DebuggerEvidence.png`. |
+| T06 | Pass | Source: `"      "` (6 spaces, unchanged); Recovered: `"      "`; Formatted: `"ID:       "`; Checksum: `192` (`00C0h`, `C0 00`). Six `20h` space bytes and NUL terminators (`00h`) verified in Memory window. Evidence: `evidences/T06/E3_ConsoleOutput.png`, `evidences/T06/E1_DebuggerEvidence.png`, `evidences/T06/E2_DebuggerEvidence.png`. |
+| T07 | Pass | Source: `"123456"` (unchanged); Recovered: `"654321"`; Formatted: `"ID: 654321"`; Checksum: `309` (`0135h`, `35 01`). NUL terminators verified in Memory window. Evidence: `evidences/T07/E3_ConsoleOutput.png`, `evidences/T07/E1_DebuggerEvidence.png`, `evidences/T07/E2_DebuggerEvidence.png`. |
+| T08 | Pass | Source: `"Zz09 a"` (unchanged); Recovered: `"a 90zZ"`; Formatted: `"ID: a 90zZ"`; Checksum: `446` (`01BEh`, `BE 01`). Mixed case, digits, embedded space (`20h`), and NUL terminators verified. Evidence: `evidences/T08/E3_ConsoleOutput.png`, `evidences/T08/E1_DebuggerEvidence.png`, `evidences/T08/E2_DebuggerEvidence.png`. |
 
----
+**Passed:** 8 | **Failed:** 0 | **Not run:** 0
 
-## Application Overview
-
-**Legacy ASCII Record Recovery Utility (MASM-P06)** is a 32-bit x86 (IA-32) Assembly console application built with Microsoft MASM and Irvine32. It recovers fixed-length 6-character legacy ASCII records stored in reverse order without modifying the original input.
-
-For a null-terminated 6-character `sourceRecord`, the application:
-1. Reverses the 6 characters into `recoveredCode`, preserving exact capitalization and whitespace (leading, trailing, and embedded spaces).
-2. Builds `formattedRecord` by prepending the 4-byte `"ID: "` prefix to the recovered characters.
-3. Computes the 16-bit unsigned `asciiChecksum` as the sum of the ASCII values of the 6 characters (excluding the prefix and NUL terminator).
-4. Prints the source record, recovered code, formatted record, and decimal checksum to the console.
-
----
-
-## Implementation Summary
-
-The program defines a contiguous `.data` segment containing `sourceRecord` (7 bytes), `recoveredCode` (7 bytes), `formattedRecord` (11 bytes, initialized with `"ID: "`), and `asciiChecksum` (16-bit `WORD`), along with symbolic constants `RECORD_LEN = 6` and `PREFIX_LEN = 4`.
-
-In `.code`, `ESI` is initialized to the last character of `sourceRecord` (`OFFSET sourceRecord + RECORD_LEN - 1`), `EDI` to `OFFSET recoveredCode`, `EBX` to `OFFSET formattedRecord + PREFIX_LEN`, `ECX` to `RECORD_LEN`, and `AX` to `0`. A single fixed-count `LOOP` (`ReverseLoop`) traverses `sourceRecord` backward while advancing `EDI` and `EBX` forward. Each iteration zero-extends the current byte (`movzx dx, BYTE PTR [esi]`), writes `DL` to `[EDI]` and `[EBX]`, and accumulates `DX` into `AX`. After the loop, `AX` is stored in `asciiChecksum` and explicit NUL terminators (`00h`) are written to `recoveredCode[6]` and `formattedRecord[10]`. Two `NOP` checkpoints (`resultsReady` and `evidenceReady`) support debugger verification before and after console output. All core logic strictly uses Chapters 1–4 instructions.
-
----
-
-## Build and Execution Instructions
-
-1. Open `msam.slnx` in Microsoft Visual Studio.
-2. Set the solution configuration to **Debug** and the platform to **x86** (Win32).
-3. After updating `sourceRecord` in `msam/Main.asm`, save all files (`Ctrl + Shift + S`) and run **Build → Rebuild Solution** (`Ctrl + Alt + F7`).
-4. **Normal Execution:** Press `Ctrl + F5` (Start Without Debugging) to run and view the console output.
-5. **Debugger Verification:**
-   - Place breakpoints (`F9`) on `resultsReady: nop` and `evidenceReady: nop` in `msam/Main.asm`.
-   - Press `F5` (Start Debugging) and inspect **Watch 1**, **Memory 1** (`&sourceRecord` in 1-byte Hex + ANSI), and **Registers**.
-   - Continue (`F5`) through the second checkpoint until normal termination.
-
----
-
-## Testing Summary
-
-- **Public tests passed:** 8 / 8 (`T01`–`T08`)
-- **Public tests failed:** 0
----
-
-## AI Assistance Declaration
-
-
----
-
-## Team Declaration
-
-All members of **Team 6** confirm that we have reviewed the submitted implementation, understand its computational logic, register usage, and memory layout, and can explain and modify the code during the project discussion.
-
----
-
-## Evidence Requirements (T01–T08)
-
-Evidence for all 8 public test cases is organized under `evidence/T01/` through `evidence/T08/`. Each test folder contains two Visual Studio debugger captures (`E1_DebuggerEvidence.png`, `E2_DebuggerEvidence.png`) and the console output capture (`E3_ConsoleOutput.png`):
-
-| Test ID | Console Output | Debugger Output |
-| --- | --- | --- |
-| `T01` | [E3_ConsoleOutput.png](evidence/T01/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T01/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T01/E2_DebuggerEvidence.png) |
-| `T02` | [E3_ConsoleOutput.png](evidence/T02/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T02/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T02/E2_DebuggerEvidence.png) |
-| `T03` | [E3_ConsoleOutput.png](evidence/T03/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T03/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T03/E2_DebuggerEvidence.png) |
-| `T04` | [E3_ConsoleOutput.png](evidence/T04/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T04/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T04/E2_DebuggerEvidence.png) |
-| `T05` | [E3_ConsoleOutput.png](evidence/T05/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T05/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T05/E2_DebuggerEvidence.png) |
-| `T06` | [E3_ConsoleOutput.png](evidence/T06/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T06/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T06/E2_DebuggerEvidence.png) |
-| `T07` | [E3_ConsoleOutput.png](evidence/T07/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T07/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T07/E2_DebuggerEvidence.png) |
-| `T08` | [E3_ConsoleOutput.png](evidence/T08/E3_ConsoleOutput.png) | [E1_DebuggerEvidence.png](evidence/T08/E1_DebuggerEvidence.png) / [E2_DebuggerEvidence.png](evidence/T08/E2_DebuggerEvidence.png) |
-
----
-
-## Video Demonstration
-
-A walkthrough video demonstrating the build, execution, and Visual Studio debugger verification of **MASM-P06** is stored in the `evidence/` folder:
-
-- [MASM-P06_Team17.mp4](evidence/MASM-P06_Team17.mp4)
+## Notes
+- All 8 public test cases (`T01`–`T08`) were executed independently via clean **Rebuild Solution** (`Debug / x86`) in Visual Studio.
+- Each test verified both console output and memory/register state at the `resultsReady` and `evidenceReady` breakpoints.
+- Default `T01` input (`"321CBA"`) has been restored in `Main.asm` for final submission.
