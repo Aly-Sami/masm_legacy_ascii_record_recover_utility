@@ -16,8 +16,3 @@
 | T08 | Pass | Source: `"Zz09 a"` (unchanged); Recovered: `"a 90zZ"`; Formatted: `"ID: a 90zZ"`; Checksum: `446` (`01BEh`, `BE 01`). Mixed case, digits, embedded space (`20h`), and NUL terminators verified. Evidence: `evidences/T08/E3_ConsoleOutput.png`, `evidences/T08/E1_DebuggerEvidence.png`, `evidences/T08/E2_DebuggerEvidence.png`. |
 
 **Passed:** 8 | **Failed:** 0 | **Not run:** 0
-
-## Notes
-- All 8 public test cases (`T01`–`T08`) were executed independently via clean **Rebuild Solution** (`Debug / x86`) in Visual Studio.
-- Each test verified both console output and memory/register state at the `resultsReady` and `evidenceReady` breakpoints.
-- Default `T01` input (`"321CBA"`) has been restored in `Main.asm` for final submission.

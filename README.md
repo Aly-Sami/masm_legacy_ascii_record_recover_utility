@@ -62,7 +62,7 @@ In `.code`, `ESI` is initialized to the last character of `sourceRecord` (`OFFSE
 
 ## AI Assistance Declaration
 
-Google Gemini and AI QA auditing were used strictly for documentation structuring, Visual Studio debugging setup guidance, and pre-submission verification. All MASM x86 assembly implementation, test executions (`T01`–`T08`), and console/debugger screenshot captures were completed and verified locally by the team.
+Gemini was used strictly for documentation structuring, Visual Studio debugging setup guidance.
 
 ---
 
