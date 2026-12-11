@@ -1,4 +1,4 @@
-# MASM Mini-Project Submission
+# MASM Legacy ASCII Record Recover Utility
 
 ## Project Information
 
